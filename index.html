@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AKASHA : 먼 빛의 항로</title>
+<meta name="description" content="열한 명의 모험가와 다섯 지역을 지나 먼 빛의 근원까지 가는 핵앤슬래시 로그라이크. 게임 실행기를 여기서 받을 수 있습니다.">
+<!-- 참여자끼리 즐기는 외전이라 검색 결과에는 나오지 않게 한다. 주소를 아는 사람은 누구나 볼 수 있다 -->
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#070817">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AKASHA : 먼 빛의 항로">
+<meta property="og:description" content="열한 명의 모험가와 다섯 지역을 지나 먼 빛의 근원까지 가는 핵앤슬래시 로그라이크">
+<meta property="og:image" content="https://jongcheol251-svg.github.io/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.ico">
+<link rel="preload" href="fonts/serif.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<a class="skip" href="#download">내려받기로 건너뛰기</a>
+
+<header class="top">
+  <a class="mark" href="#home">AKASHA</a>
+  <nav aria-label="페이지 안">
+    <a href="#heroes">모험가</a>
+    <a href="#route">항로</a>
+    <a href="#play">즐길 거리</a>
+  </nav>
+  <a class="small-get" href="#download">내려받기</a>
+</header>
+
+<main>
+<section id="home" class="hero" data-sky="outer" data-far="1.1">
+  <div class="hero-words">
+    <h1><span>AKASHA</span> 먼 빛의 항로</h1>
+    <p>아카샤 외우주에 존재한 적 없던 빛이 나타났습니다. 열한 명의 모험가 가운데 한 명을 골라, 매번 달라지는 항로를 뚫고 그 빛의 근원까지 가는 액션 로그라이크입니다.</p>
+    <div class="get">
+      <a class="button" href="AKASHA-Launcher.exe" download>게임 실행기 받기</a>
+      <span>윈도우 10, 11 · 무료 · <b data-latest>실행기가 최신 판을 받아 줍니다</b></span>
+    </div>
+  </div>
+  <ul class="crew" id="crew" aria-label="모험가 열한 명"></ul>
+</section>
+
+<section id="heroes" class="heroes" data-sky="ship" data-far="1.1">
+  <div class="wrap">
+    <h2>누구와 떠날까요?</h2>
+    <p class="lead">모험가마다 싸우는 방법이 전혀 다릅니다. 얼굴을 눌러 기술을 살펴보세요.</p>
+  </div>
+  <div class="faces" id="faces" role="tablist" aria-label="모험가 고르기"></div>
+  <div class="stage" id="stage">
+    <div class="figure"><img id="hero-art" src="img/hero/lisha.webp" alt="" width="1024" height="1024"></div>
+    <div class="sheet" id="sheet" role="tabpanel" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="route" class="route">
+  <div class="wrap" data-sky="starfall" data-far="0.7">
+    <h2>빛까지 가는 항로</h2>
+    <p class="lead">한 번의 탐사는 다섯 지역을 지납니다. 지역마다 함정과 적이 다르고, 갈림길에서 고른 문에 따라 받는 보상도 달라집니다.</p>
+  </div>
+  <ol class="stops">
+    <li data-sky="starfall" data-far="0.7">
+      <figure><img src="img/shot/starfall.webp" alt="밤의 고층 건물 옥상에서 루이가 번개를 터뜨리는 장면" loading="lazy" width="1600" height="900"></figure>
+      <div><h3>스타폴 시티</h3><p>강습 기체가 덮친 도시입니다. 옥상과 옥상 사이를 오가며 싸웁니다. 바닥에서 솟는 불기둥은 적도 다치게 하니 유인해 보세요.</p>
+      <p class="boss">지즈 강습 기체 세 대 가운데 하나가 기다립니다</p></div>
+    </li>
+    <li data-sky="ohsone" data-far="0.9">
+      <figure><img src="img/shot/ohsone.webp" alt="바닷물이 들어온 유적에서 루벨리아가 정령과 싸우는 장면" loading="lazy" width="1600" height="900"></figure>
+      <div><h3>오숀</h3><p>바다에 잠긴 유적입니다. 밀물이 들어오면 발이 느려지고, 오래 서 있으면 익사합니다. 물에 젖은 적은 번개와 서리에 약합니다.</p>
+      <p class="boss">폭풍의 해룡 또는 요르문간드르 신비술사</p></div>
+    </li>
+    <li data-sky="mutulus" data-far="1.2">
+      <figure><img src="img/shot/mutulus.webp" alt="깊은 숲에서 로빈이 세 정령의 화살비를 쏟는 장면" loading="lazy" width="1600" height="900"></figure>
+      <div><h3>무툴루스</h3><p>거대한 나무와 옛 엘프 왕국의 폐허가 덮은 숲입니다. 가까이 가면 비명을 지르는 꽃과 땅을 가르며 솟는 뿌리를 조심하세요.</p>
+      <p class="boss">파수목 또는 황제교의 대심문관</p></div>
+    </li>
+    <li data-sky="akitsu" data-far="1.5">
+      <figure><img src="img/shot/akitsu.webp" alt="쇳물이 흐르는 공장에서 시리우스가 적을 내리치는 장면" loading="lazy" width="1600" height="900"></figure>
+      <div><h3>아키츠</h3><p>쇳물이 흐르는 하늘 공장입니다. 운반대가 사람과 적을 함께 실어 나릅니다. 적을 쇳물에 밀어 넣으면 큰 피해를 줄 수 있습니다.</p>
+      <p class="boss">블러드팩 창잡이와 도끼잡이가 함께 덤빕니다</p></div>
+    </li>
+    <li data-sky="outer" data-far="2.4">
+      <figure><img src="img/shot/outer.webp" alt="우주에 떠 있는 신전에서 백하가 검을 휘두르는 장면" loading="lazy" width="1600" height="900"></figure>
+      <div><h3>외우주</h3><p>우주에 떠 있는 신전입니다. 중력 우물과 갈라진 틈 사이로 길을 찾아야 합니다. 여기까지 온 사람은 빛의 근원과 마주합니다.</p>
+      <p class="boss">빛의 근원</p></div>
+    </li>
+  </ol>
+</section>
+
+<section id="play" class="play" data-sky="ship" data-far="2.4">
+  <div class="wrap">
+    <h2>탐사가 매번 달라집니다</h2>
+    <div class="pair">
+      <figure><img src="img/shot/relic.webp" alt="리샤의 유물 세 개 가운데 하나를 고르는 화면" loading="lazy" width="1600" height="900"></figure>
+      <div>
+        <h3>동료의 유물로 강해집니다</h3>
+        <p>탐사를 시작하면 이번에 도와줄 모험가 여섯 명이 정해집니다. 그 사람들이 건네는 유물을 골라 기술을 바꿔 보세요. 두 사람의 유물이 맞물리면 공명이, 한 사람의 유물을 많이 모으면 각성이 켜집니다.</p>
+        <ul class="counts"><li><b>180+</b>유물</li><li><b>21</b>공명</li><li><b>11</b>각성</li></ul>
+      </div>
+    </div>
+    <div class="pair flip">
+      <figure><img src="img/shot/boss.webp" alt="외우주의 마지막 보스와 마주 선 리샤" loading="lazy" width="1600" height="900"></figure>
+      <div>
+        <h3>맞기 직전에 막아 보세요</h3>
+        <p>금빛 고리가 몸으로 조여 올 때 막으면 저스트 가드가 됩니다. 모험가마다 때를 맞추면 강해지는 기술이 하나씩 있습니다. 보라색 공격은 막을 수 없으니 대쉬로 피하세요.</p>
+      </div>
+    </div>
+    <div class="pair">
+      <figure><img src="img/shot/harbor.webp" alt="모험가 동맹 본부가 있는 항구 광장" loading="lazy" width="1600" height="900"></figure>
+      <div>
+        <h3>친구 셋까지 함께 떠납니다</h3>
+        <p>항구의 파티 모집소에서 방을 만들고 초대 코드를 보내면 최대 네 명이 같이 싸울 수 있습니다. 유물은 각자 고르고, 갈 곳은 투표로 정하고, 쓰러진 친구는 일으켜 줄 수 있습니다.</p>
+      </div>
+    </div>
+    <div class="pair flip">
+      <figure><img src="img/shot/tale.webp" alt="이스카제나의 이야기 장면" loading="lazy" width="1280" height="720"></figure>
+      <div>
+        <h3>모험가마다 이야기가 있습니다</h3>
+        <p>같은 지역도 누구와 갔느냐에 따라 다른 이야기를 만납니다. 열한 명이 저마다 여덟 편씩, 모두 88편을 준비했습니다.</p>
+      </div>
+    </div>
+    <div class="pair">
+      <figure><img src="img/shot/ship.webp" alt="모험가들이 모여 쉬는 탐사선 안의 휴게실" loading="lazy" width="1600" height="900"></figure>
+      <div>
+        <h3>돌아올 곳은 탐사선입니다</h3>
+        <p>쓰러져도 배가 불러들입니다. 가져온 재료로 탐사선을 고치고, 장비를 바꾸고, 모험가 카페에서 커피를 마시고 다시 떠나세요.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="download" class="download" data-sky="light" data-far="4.2">
+  <div class="wrap">
+    <h2>빛을 보러 갈까요?</h2>
+    <a class="button big" href="AKASHA-Launcher.exe" download>게임 실행기 받기</a>
+    <p class="under"><b data-latest></b> 실행기는 0.1MB이고, 게임은 켠 다음에 받습니다(약 170MB).</p>
+    <div class="columns">
+      <div>
+        <h3>시작하기</h3>
+        <ol class="steps">
+          <li>받은 AKASHA-Launcher.exe를 원하는 폴더에 두고 켭니다.</li>
+          <li>윈도우가 "PC를 보호했습니다"라는 창을 띄우면 [추가 정보]를 누르고 [실행]을 누릅니다. 돈을 내고 서명하지 않은 개인 제작 게임이라 나오는 창입니다.</li>
+          <li>[새 판 받기]를 누르고, 다 받으면 [게임 시작]을 누릅니다.</li>
+          <li>다음부터도 실행기만 켜면 새 판이 나왔는지 알려 줍니다. 저장은 그대로 이어집니다.</li>
+        </ol>
+        <p class="spare">받기가 안 되면 <a href="https://github.com/jongcheol251-svg/akasha-far-light/releases/latest" rel="noopener">GitHub의 배포 화면</a>에서도 받을 수 있습니다.</p>
+      </div>
+      <div>
+        <h3>필요한 컴퓨터</h3>
+        <dl class="spec">
+          <dt>운영 체제</dt><dd>윈도우 10 또는 11 (64비트)</dd>
+          <dt>그래픽</dt><dd>내장 그래픽에서도 '가벼운 화면'으로 할 수 있습니다</dd>
+          <dt>인터넷</dt><dd>게임을 받을 때와 친구와 함께할 때 씁니다</dd>
+        </dl>
+        <h3>기본 조작</h3>
+        <dl class="spec keys">
+          <dt>W A S D</dt><dd>이동</dd>
+          <dt>좌클릭</dt><dd>공격</dd>
+          <dt>우클릭</dt><dd>막기, 반격</dd>
+          <dt>Q, E</dt><dd>기술</dd>
+          <dt>Space</dt><dd>대쉬</dd>
+          <dt>R</dt><dd>동료에게 지원 요청</dd>
+        </dl>
+      </div>
+    </div>
+    <div class="news" id="news" hidden><h3 id="news-title"></h3><ul id="news-list"></ul></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p>《AKASHA : 먼 빛의 항로》는 아카샤 TRPG 참여자들끼리 즐기려고 만든 비공개 외전입니다. 판매하지 않습니다.</p>
+  <p>원작 세계관 kingcrab · 인물 그림은 이미지 생성 도구로, 도트와 음악은 이 게임을 위해 AI의 도움을 받아 만들었습니다 · Godot Engine으로 제작</p>
+  <p>글꼴: <a href="fonts/Hahmlet-OFL.txt">함렛</a>과 <a href="fonts/Pretendard-LICENSE.txt">프리텐다드</a>를 줄여서 썼습니다 (SIL Open Font License 1.1)</p>
+</footer>
+
+<div class="player" id="player" data-state="wait">
+  <button type="button" id="music" aria-pressed="false">
+    <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    <span><b>메인 OST</b><small id="music-state">화면을 누르면 음악이 나옵니다</small></span>
+  </button>
+  <input type="range" id="volume" min="0" max="100" value="55" aria-label="음악 크기">
+</div>
+
+<script src="heroes.js"></script>
+<script src="page.js"></script>
+</body>
+</html>
